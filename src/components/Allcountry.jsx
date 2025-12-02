@@ -3,14 +3,14 @@ import CountryCard from "./CountryCard";
 import UseFetchData from "./UseFetchData";
 
 function AllCountries() {
-  const [url, setUrl] = useState("https://restcountries.com/v3.1/all");
+  const [url, setUrl] = useState("https://restcountries.com/v3.1/all?fields=name,capital,region,flags");
   const { isLoading, apiData, serverError } = UseFetchData(url);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedRegion, setSelectedRegion] = useState("");
 
   const filteredCountries = useMemo(() => {
     if (!apiData) return [];
-    return apiData.filter((country) =>
+    return apiData?.filter((country) =>
       country.name.common.toLowerCase().includes(searchQuery.toLowerCase())
     );
   }, [apiData, searchQuery]);
