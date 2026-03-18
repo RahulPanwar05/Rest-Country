@@ -1,9 +1,12 @@
 import { useCallback, useMemo, useState } from "react";
 import CountryCard from "./CountryCard";
 import UseFetchData from "./UseFetchData";
+import { Loader } from "lucide-react";
 
 function AllCountries() {
-  const [url, setUrl] = useState("https://restcountries.com/v3.1/all?fields=name,capital,region,flags");
+  const [url, setUrl] = useState(
+    "https://restcountries.com/v3.1/all?fields=name,capital,region,flags"
+  );
   const { isLoading, apiData, serverError } = UseFetchData(url);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedRegion, setSelectedRegion] = useState("");
@@ -24,7 +27,7 @@ function AllCountries() {
     setSelectedRegion(region);
     const newUrl =
       region === "all"
-        ? "https://restcountries.com/v3.1/all"
+        ? url
         : `https://restcountries.com/v3.1/region/${region}`;
     setUrl(newUrl);
   }, []);
@@ -32,7 +35,7 @@ function AllCountries() {
   if (isLoading) {
     return (
       <div className="h-screen w-screen flex justify-center items-center">
-        data fetching
+        <Loader />
       </div>
     );
   }

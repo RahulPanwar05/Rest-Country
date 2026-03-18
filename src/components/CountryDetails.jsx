@@ -1,6 +1,7 @@
 import { useParams, useNavigate } from "react-router-dom";
 import UseFetchData from "./UseFetchData";
 import { useEffect, useState } from "react";
+import { Loader } from "lucide-react";
 
 function CountryDetails() {
   const { name } = useParams();
@@ -29,7 +30,7 @@ function CountryDetails() {
   if (isLoading) {
     return (
       <div className="flex h-screen w-screen justify-center items-center">
-        loading...
+          <Loader />
       </div>
     );
   }
