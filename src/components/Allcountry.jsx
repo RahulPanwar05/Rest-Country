@@ -1,12 +1,12 @@
 import { useCallback, useMemo, useState } from "react";
 import CountryCard from "./CountryCard";
-import UseFetchData from "./UseFetchData";
-import { Loader } from "lucide-react";
+import UseFetchData from "../hooks/UseFetchData";
+import { API_URLS } from "../utils/constant";
+import Skeleton from "react-loading-skeleton";
+import "react-loading-skeleton/dist/skeleton.css";
 
 function AllCountries() {
-  const [url, setUrl] = useState(
-    "https://restcountries.com/v3.1/all?fields=name,capital,region,flags"
-  );
+  const [url, setUrl] = useState(API_URLS.allCountries);
   const { isLoading, apiData, serverError } = UseFetchData(url);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedRegion, setSelectedRegion] = useState("");
@@ -14,7 +14,7 @@ function AllCountries() {
   const filteredCountries = useMemo(() => {
     if (!apiData) return [];
     return apiData?.filter((country) =>
-      country.name.common.toLowerCase().includes(searchQuery.toLowerCase())
+      country.name.common.toLowerCase().includes(searchQuery.toLowerCase()),
     );
   }, [apiData, searchQuery]);
 
@@ -26,16 +26,26 @@ function AllCountries() {
     const { value: region } = e.target;
     setSelectedRegion(region);
     const newUrl =
-      region === "all"
-        ? url
-        : `https://restcountries.com/v3.1/region/${region}`;
+      region === "all" ? API_URLS.allCountries : API_URLS.byRegion(region);
     setUrl(newUrl);
   }, []);
 
   if (isLoading) {
     return (
-      <div className="h-screen w-screen flex justify-center items-center">
-        <Loader />
+      <div className="grid sm:grid-cols-4 gap-10 sm:px-20 sm:py-10 px-5 py-3">
+        {Array(8)
+          .fill(0)
+          .map((_, i) => (
+            <div key={i} className="w-full shadow-lg">
+              <Skeleton height={160} />
+              <div className="p-4 flex flex-col gap-2">
+                <Skeleton width="70%" height={14} />
+                <Skeleton height={11} />
+                <Skeleton height={11} />
+                <Skeleton height={11} />
+              </div>
+            </div>
+          ))}
       </div>
     );
   }

@@ -6,7 +6,9 @@ const UseFetchData = (url) => {
   const [serverError, setServerError] = useState(null);
 
   useEffect(() => {
+    const controller = new AbortController();
     fetchData();
+    return () => controller.abort(); // cleanup
   }, [url]);
 
   const fetchData = async () => {

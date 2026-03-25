@@ -1,7 +1,8 @@
 import { useParams, useNavigate } from "react-router-dom";
-import UseFetchData from "./UseFetchData";
+import UseFetchData from "../hooks/UseFetchData";
 import { useEffect, useState } from "react";
 import { Loader } from "lucide-react";
+import { API_URLS } from "../utils/constant";
 
 function CountryDetails() {
   const { name } = useParams();
@@ -9,20 +10,20 @@ function CountryDetails() {
   const [borderCountries, setBorderCountries] = useState([]);
 
   const { isLoading, apiData, serverError } = UseFetchData(
-    `https://restcountries.com/v3.1/name/${name}`
+    API_URLS.byName(name),
   );
 
   useEffect(() => {
     if (apiData && apiData[0]?.borders) {
       const borderCodes = apiData[0].borders.join(",");
-      fetch(`https://restcountries.com/v3.1/alpha?codes=${borderCodes}`)
+      fetch(API_URLS.byCodes(borderCodes))
         .then((response) => response.json())
         .then((data) => {
           const borderNames = data.map((country) => country.name.common);
           setBorderCountries(borderNames);
         })
         .catch((error) =>
-          console.error("Error fetching border countries:", error)
+          console.error("Error fetching border countries:", error),
         );
     }
   }, [apiData]);
@@ -30,7 +31,7 @@ function CountryDetails() {
   if (isLoading) {
     return (
       <div className="flex h-screen w-screen justify-center items-center">
-          <Loader />
+        <Loader />
       </div>
     );
   }
@@ -128,7 +129,7 @@ function CountryDetails() {
 
                 <span className="text-gray-500  dark:bg-gray-600 dark:text-white  dark:border-gray-600">
                   {Object.values(currencies || {}).map(
-                    (currency) => currency.name
+                    (currency) => currency.name,
                   )}
                 </span>
               </div>
